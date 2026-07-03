@@ -1,0 +1,37 @@
+[Unit]
+Description=GhostHunter Self-Healing Agent
+Documentation=https://github.com/your-org/ghosthunter
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ghosthunter \
+    --config /etc/ghosthunter/config.toml \
+    --dump-dir /var/lib/ghosthunter/dumps \
+    --db /var/lib/ghosthunter/audit.db
+
+# Restart immediately if the daemon itself crashes.
+Restart=always
+RestartSec=5s
+
+# Run as root so we can send signals to any process and read /proc files.
+User=root
+Group=root
+
+# Logging goes to the journal; read with:  journalctl -u ghosthunter -f
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ghosthunter
+
+# Resource limits so GhostHunter itself stays lightweight.
+MemoryMax=64M
+CPUQuota=5%
+
+# Protect the system from the agent itself misbehaving.
+NoNewPrivileges=false
+ProtectSystem=false
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target

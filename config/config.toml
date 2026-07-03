@@ -1,0 +1,60 @@
+[monitoring]
+# How often to scan all processes (seconds)
+scan_interval_sec = 30
+
+# CPU usage threshold to trigger graduated kill sequence
+cpu_threshold_percent = 90.0
+
+# Memory growth rate that signals a leak (MB per hour)
+memory_leak_threshold_mb_per_hour = 50.0
+
+# Absolute memory ceiling for a single process (MB)
+max_memory_mb = 4096.0
+
+# Consecutive hours of growing memory before auto-restart
+memory_leak_consecutive_hours = 3
+
+# Low-traffic window for scheduled restarts (24-hour clock, local time)
+low_traffic_window_start = 2   # 02:00
+low_traffic_window_end   = 5   # 05:00
+
+[actions]
+# Seconds to wait between SIGTERM and SIGKILL
+graceful_wait_sec = 10
+
+# Enable the disk janitor
+enable_disk_cleanup = true
+
+# Trigger aggressive cleanup when disk usage exceeds this %
+disk_clean_threshold_percent = 90
+
+# Trigger admin alert when disk usage exceeds this %
+disk_alert_threshold_percent = 95
+
+# Delete log/tmp files older than this many days
+max_log_age_days = 7
+
+# Only report what would be deleted; set false to actually delete
+dry_run = false
+
+# Directories the janitor is allowed to clean
+clean_dirs = ["/tmp", "/var/log"]
+
+[alerting]
+# Leave empty to disable webhook alerts
+webhook_url = ""
+
+# Channel name for Slack (informational; included in the JSON payload)
+channel = "#ops-alerts"
+
+notify_on_kill  = true
+notify_on_clean = true
+notify_on_leak  = true
+notify_on_disk_alert = true
+
+[whitelist]
+# Process names that must never be killed
+safe_names = ["systemd", "docker", "dockerd", "sshd", "nginx", "postgres", "ghosthunter"]
+
+# Specific PIDs to protect (refreshed each scan; use for long-lived daemons you know by PID)
+safe_pids = []
