@@ -1,0 +1,28 @@
+[monitoring]
+scan_interval_sec = 30
+cpu_threshold_percent = 90.0
+memory_leak_threshold_mb_per_hour = 50.0
+memory_growth_threshold_mb_per_min = 50.0
+max_memory_mb = 4096.0
+cpu_hot_minutes = 5
+low_traffic_hours = [1, 2, 3, 4, 5]
+
+[actions]
+graceful_wait_sec = 10
+enable_disk_cleanup = true
+disk_clean_threshold_percent = 90
+disk_critical_threshold_percent = 95
+max_file_age_hours = 24
+dry_run_cleanup = true
+cleanup_paths = ["/tmp", "/var/log", "/home"]
+dump_dir = "ghost_hunter_dumps"
+
+[alerting]
+webhook_url = ""
+notify_on_kill = true
+notify_on_clean = true
+notify_on_critical_disk = true
+
+[whitelist]
+safe_pids = [1]
+safe_names = ["systemd", "docker", "sshd", "nginx", "postgres"]
