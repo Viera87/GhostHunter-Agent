@@ -1,0 +1,36 @@
+[monitoring]
+scan_interval_sec = 30
+cpu_threshold_percent = 90.0
+cpu_sustained_sec = 300
+memory_growth_threshold_mb_per_min = 50.0
+memory_leak_threshold_mb_per_hour = 50.0
+memory_leak_consecutive_hours = 3
+max_memory_mb = 4096.0
+
+[actions]
+dry_run = true
+enable_process_healing = false
+enable_memory_leak_restart = false
+graceful_wait_sec = 10
+enable_disk_cleanup = true
+disk_clean_threshold_percent = 90.0
+disk_alert_threshold_percent = 95.0
+max_log_age_days = 7
+cleanup_paths = ["/tmp", "/var/log", "/var/tmp"]
+low_traffic_window_start = "02:00"
+low_traffic_window_end = "05:00"
+
+[alerting]
+webhook_url = ""
+channel = "#ops-alerts"
+notify_on_kill = true
+notify_on_clean = true
+notify_on_alert = true
+
+[whitelist]
+safe_pids = []
+safe_names = ["systemd", "sshd", "dockerd", "docker", "postgres", "nginx"]
+
+[storage]
+database_path = "/var/lib/ghosthunter/ghosthunter.sqlite3"
+dump_dir = "/var/lib/ghosthunter/ghost_hunter_dumps"
