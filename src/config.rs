@@ -75,11 +75,7 @@ impl Config {
 
     pub fn is_whitelisted(&self, pid: i32, name: &str) -> bool {
         self.whitelist.safe_pids.contains(&pid)
-            || self
-                .whitelist
-                .safe_names
-                .iter()
-                .any(|safe| safe == name)
+            || self.whitelist.safe_names.iter().any(|safe| safe == name)
     }
 }
 

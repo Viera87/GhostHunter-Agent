@@ -13,7 +13,11 @@ impl AlertClient {
     }
 
     pub fn send(&self, severity: &str, message: &str) -> Result<()> {
-        let Some(webhook_url) = self.config.webhook_url.as_deref().filter(|url| !url.is_empty())
+        let Some(webhook_url) = self
+            .config
+            .webhook_url
+            .as_deref()
+            .filter(|url| !url.is_empty())
         else {
             return Ok(());
         };

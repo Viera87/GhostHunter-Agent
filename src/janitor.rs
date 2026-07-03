@@ -91,7 +91,12 @@ fn collect_open_files() -> HashSet<PathBuf> {
     };
 
     for proc_entry in proc_dir.filter_map(|entry| entry.ok()) {
-        if proc_entry.file_name().to_string_lossy().parse::<i32>().is_err() {
+        if proc_entry
+            .file_name()
+            .to_string_lossy()
+            .parse::<i32>()
+            .is_err()
+        {
             continue;
         }
         let fd_dir = proc_entry.path().join("fd");

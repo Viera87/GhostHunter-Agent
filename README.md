@@ -64,7 +64,9 @@ cargo run -- --config examples/config.toml
 
 ## Configuration
 
-See [`examples/config.toml`](examples/config.toml).
+See [`examples/config.toml`](examples/config.toml) for local dry-run usage and
+[`deploy/config.toml`](deploy/config.toml) for a root/systemd deployment
+template.
 
 Important switches:
 
@@ -131,7 +133,7 @@ Install the binary and config:
 ```bash
 sudo install -m 0755 target/release/ghosthunter /usr/local/bin/ghosthunter
 sudo install -d -m 0755 /etc/ghosthunter
-sudo install -m 0644 examples/config.toml /etc/ghosthunter/config.toml
+sudo install -m 0644 deploy/config.toml /etc/ghosthunter/config.toml
 sudo install -m 0644 deploy/systemd/ghosthunter.service /etc/systemd/system/ghosthunter.service
 sudo systemctl daemon-reload
 sudo systemctl enable ghosthunter

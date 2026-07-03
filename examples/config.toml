@@ -32,5 +32,5 @@ safe_pids = []
 safe_names = ["systemd", "sshd", "dockerd", "docker", "postgres", "nginx"]
 
 [storage]
-database_path = "/var/lib/ghosthunter/ghosthunter.sqlite3"
-dump_dir = "/var/lib/ghosthunter/ghost_hunter_dumps"
+database_path = "target/ghosthunter/ghosthunter.sqlite3"
+dump_dir = "target/ghosthunter/ghost_hunter_dumps"

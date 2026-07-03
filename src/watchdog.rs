@@ -98,7 +98,9 @@ impl Watchdog {
 
             if stats.cpu_percent >= config.monitoring.cpu_threshold_percent {
                 let since = history.high_cpu_since.get_or_insert(observed_at);
-                if elapsed(*since, observed_at) >= Duration::from_secs(config.monitoring.cpu_sustained_sec) {
+                if elapsed(*since, observed_at)
+                    >= Duration::from_secs(config.monitoring.cpu_sustained_sec)
+                {
                     anomalies.push(ProcessAnomaly {
                         stats: stats.clone(),
                         kind: AnomalyKind::SustainedHighCpu,
@@ -138,7 +140,10 @@ impl Watchdog {
                 });
             }
 
-            if leak_trend_detected(&history.memory, config.monitoring.memory_leak_threshold_mb_per_hour) {
+            if leak_trend_detected(
+                &history.memory,
+                config.monitoring.memory_leak_threshold_mb_per_hour,
+            ) {
                 history.leak_hits = history.leak_hits.saturating_add(1);
                 if history.leak_hits >= config.monitoring.memory_leak_consecutive_hours {
                     anomalies.push(ProcessAnomaly {

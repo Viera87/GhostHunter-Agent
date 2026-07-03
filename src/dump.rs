@@ -26,18 +26,8 @@ pub fn capture_process_dump(pid: i32, dump_dir: &Path) -> Result<DumpRecord> {
     write_proc_file(&mut file, pid, "stat")?;
     write_proc_file(&mut file, pid, "limits")?;
     write_proc_file(&mut file, pid, "io")?;
-    write_command(
-        &mut file,
-        "open files",
-        "lsof",
-        &["-p", &pid.to_string()],
-    )?;
-    write_command(
-        &mut file,
-        "network sockets",
-        "ss",
-        &["-tunap"],
-    )?;
+    write_command(&mut file, "open files", "lsof", &["-p", &pid.to_string()])?;
+    write_command(&mut file, "network sockets", "ss", &["-tunap"])?;
     write_command(
         &mut file,
         "stack trace",
@@ -69,7 +59,13 @@ fn write_proc_file(file: &mut File, pid: i32, name: &str) -> Result<()> {
 }
 
 fn write_command(file: &mut File, title: &str, program: &str, args: &[&str]) -> Result<()> {
-    writeln!(file, "===== {}: {} {} =====", title, program, args.join(" "))?;
+    writeln!(
+        file,
+        "===== {}: {} {} =====",
+        title,
+        program,
+        args.join(" ")
+    )?;
     match run_best_effort(program, args, Duration::from_secs(8)) {
         Ok(output) => writeln!(file, "{}", output)?,
         Err(err) => writeln!(file, "unavailable: {}", err)?,
